@@ -1,0 +1,30 @@
+
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build files
+client/dist/
+server/dist/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Firebase credentials
+firebase-service-account.json
+firebase-service.account.json
+firebase-service.account.json.json
+*service-account*.json
+*service.account*.json
