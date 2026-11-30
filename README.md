@@ -1,47 +1,194 @@
 # Ikrash Real Estate
 
-A property marketplace built with React, Vite, Redux, Express, MongoDB Atlas, Firebase Authentication, and Cloudinary. The existing React application and Express API are configured for a combined Vercel deployment.
+A modern, full-stack real estate marketplace designed to make property discovery and management simple. Users can explore properties, search and filter listings, create their own property listings, and manage their accounts through a responsive web interface.
 
-## Requirements
+**Live Demo:** https://ikrash-real-estate.vercel.app/  
+**GitHub Repository:** https://github.com/HafizIkrashSE/ikrash-real-estate
+
+---
+
+## Screenshots
+
+Screenshots of the application:
+
+### Homepage
+<img width="950" height="500" alt="homepage 1" src="https://github.com/user-attachments/assets/22c08882-73f5-419e-8c16-78c3f03e32bb" />
+
+
+### Property Search
+<img width="944" height="503" alt="properties 2" src="https://github.com/user-attachments/assets/15f097ec-e87b-44ce-9f46-b578bc1ff247" />
+
+
+### Property Details
+<img width="949" height="493" alt="property search 3" src="https://github.com/user-attachments/assets/341110fa-2fab-4fe2-8b3b-67b88cc69f5b" />
+
+
+### Sign In
+<img width="950" height="498" alt="signup 4" src="https://github.com/user-attachments/assets/b0444616-f715-4ee7-b216-de9f2975aac1" />
+
+
+### User Profile
+<img width="946" height="495" alt="profile 5" src="https://github.com/user-attachments/assets/1076ab6d-cf33-42c8-9047-10f130169518" />
+
+
+### Create Property Listing
+<img width="950" height="500" alt="createlisting 6" src="https://github.com/user-attachments/assets/8bfab9bf-c910-4da1-b0ec-b6b018aec1e4" />
+
+
+---
+
+## Key Features
+
+- **User Authentication:** Register and sign in using email/password or Google authentication.
+- **User Profiles:** Update account information and upload profile pictures.
+- **Property Management:** Create, edit, and delete property listings.
+- **Property Search:** Search and filter properties based on relevant criteria.
+- **Property Details:** View detailed property information, images, and contact options.
+- **Image Uploads:** Upload property and profile images using Cloudinary.
+- **Protected Routes:** Restrict account and listing management features to authenticated users.
+- **Responsive Design:** Optimized interface for desktop, tablet, and mobile devices.
+- **State Management:** Manage application state using Redux.
+- **Database Integration:** Store user and property information in MongoDB Atlas.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | CSS |
+| State Management | Redux Toolkit |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | Firebase Authentication, Firebase Admin |
+| Image Storage | Cloudinary |
+| Deployment | Vercel |
+| Development Tools | Git, GitHub, Postman |
+
+## Project Structure
+
+```text
+ikrash-real-estate/
+├── api/
+│   └── index.js
+├── client/
+│   ├── public/
+│   └── src/
+├── server/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   └── utils/
+├── .env.example
+├── .gitignore
+├── package.json
+└── vercel.json
+```
+
+## Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
 
 - Node.js 20.19 or newer
 - npm
-- MongoDB Atlas, Firebase, and Cloudinary accounts for the related features
+- MongoDB Atlas account
+- Firebase project
+- Cloudinary account
 
-## Configure environment variables
+### 1. Clone the Repository
 
-1. Copy the root `.env.example` to `.env` and set the MongoDB connection string, a strong JWT secret, Firebase Admin service account values, and Cloudinary credentials.
-2. Copy `client/.env.example` to `client/.env` and set `VITE_FIREBASE_API_KEY` from the Firebase web app configuration.
-3. Add the local development URL to Firebase Authentication's authorized domains. Restrict the web API key in Firebase Console.
+```bash
+git clone https://github.com/HafizIkrashSE/ikrash-real-estate.git
+```
 
-Keep `.env` files and service-account credentials private. Firebase Admin private keys belong only in the backend environment. If a service-account key has been exposed, revoke it in Google Cloud Console and issue a replacement; deleting a local copy does not revoke it.
+### 2. Navigate to the Project
 
-## Install and run
+```bash
+cd ikrash-real-estate
+```
 
-From the project root:
+### 3. Install Dependencies
 
 ```bash
 npm install
 npm install --prefix client
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+Create another `.env` file inside the `client` directory using `client/.env.example`.
+
+Configure the required values for:
+
+- MongoDB connection
+- JWT authentication
+- Firebase Web and Admin configuration
+- Cloudinary credentials and upload presets
+
+Keep all private credentials and environment files out of version control. Never expose Firebase Admin private keys or Cloudinary API secrets in frontend variables.
+
+### 5. Start the Backend
+
+From the project root:
+
+```bash
 npm run dev
 ```
 
-In a second terminal:
+### 6. Start the Frontend
+
+Open a second terminal:
 
 ```bash
 npm run dev --prefix client
 ```
 
-Open the Vite URL printed by the client command (usually `http://localhost:5173`). Vite forwards `/api` requests to the Express server at port 3000. The API health endpoint is `http://localhost:3000/api/health`.
+Open the local Vite URL, usually:
 
-## Build and deployment
+```text
+http://localhost:5173
+```
 
-Run `npm run build` at the root to build the client. The `vercel.json` and `api/index.js` files configure the current combined Vercel deployment. Set the root environment variables in Vercel project settings; set the Firebase web key as the client build environment variable. Configure MongoDB Atlas network access for the deployment.
+The Vite development server forwards API requests to the Express backend running on port 3000.
 
-## Features
+## Build
 
-- Email/password and Google sign-in, protected routes, and profile management
-- Property listing creation, editing, deletion, search, filters, and detail pages
-- Cloudinary image upload and removal
-- Responsive layout, persistent light/dark mode, and page scroll controls
-- Redux state management and MongoDB persistence
+To create a production build:
+
+```bash
+npm run build
+```
+
+## Deployment
+
+The application is configured for a combined Vercel deployment using `vercel.json` and `api/index.js`.
+
+To deploy your own instance:
+
+1. Push the project to GitHub.
+2. Import the repository into Vercel.
+3. Configure the required backend and frontend environment variables in Vercel.
+4. Configure MongoDB Atlas network access.
+5. Deploy the application.
+
+## Security Notes
+
+- Never commit `.env` files or service-account credentials.
+- Keep Firebase Admin private keys on the backend only.
+- Keep Cloudinary API secrets on the backend only.
+- Use appropriate API key restrictions and secure environment variables.
+
+## Author
+
+**Hafiz Ikrash Riaz**
+
+GitHub: [@HafizIkrashSE](https://github.com/HafizIkrashSE)
+
+LinkedIn: [Hafiz Ikrash Riaz](https://www.linkedin.com/in/hafiz-ikrash-riaz-114899335/)
+
+---
+
+*Ikrash Real Estate — A full-stack web development project built with React, Express, MongoDB, Firebase, and Cloudinary.*
